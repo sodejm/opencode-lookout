@@ -93,7 +93,7 @@
   },
   "devDependencies": {
     "@babel/core": "7.29.16",
-    "@babel/preset-typescript": "7.29.16",
+    "@babel/preset-typescript": "7.29.17",
     "@types/babel__core": "7.20.5",
     "babel-preset-solid": "1.9.19",
     "@eslint/js": "10.0.1",
