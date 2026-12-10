@@ -72,6 +72,14 @@ Do not add secret-bearing PR jobs, `pull_request_target` execution of
 contributor code, or automatic publishing. AI-assisted contributions have the
 same testing, attribution, security, and human-review requirements as other work.
 
+The committed `sbom/cyclonedx.json` is generated from the npm lockfile using
+npm 12.2.3, including development and optional dependencies represented there.
+After changing `package.json` or `package-lock.json`, run `npm run sbom:write`
+and commit the result. `make check` regenerates and compares the inventory; the
+required Quality job runs this check for pull requests. This pre-build inventory
+does not describe the installed runtime tree, external host-provided peers, or the
+contents of a built or deployed artifact.
+
 ## Agent and editor development
 
 OpenCode reads `opencode.json` and the shared `AGENTS.md`/contributor guidance.
