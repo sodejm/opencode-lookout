@@ -88,8 +88,12 @@ Downloads of
 standalone scanner binaries, the Semgrep image, rule archive, and Node base image
 are digest-pinned. CLI versions are discovered dynamically, and npm integrity binds
 each tested binary. A malicious registry, compromised upstream release, or scanner
-blind spot remains a risk. Dependency overrides cross major versions and require
-behavioral tests, not just a clean audit.
+blind spot remains a risk. Development overrides cross major versions. In particular,
+the SDK's private `pacote` cannot pack directories with the patched `tar` 8
+stream API. Lookout uses the npm CLI for packing. The packed-install test
+checks that the consumer dependency tree contains only Lookout and
+`jsonc-parser`. The build and isolated CLI tests exercise the compiler and
+public plugin APIs with the updated graph.
 
 Docker test builds need network access to fetch dependencies. Test execution has
 no network, host mounts, Docker socket, elevated capabilities, or personal secrets.

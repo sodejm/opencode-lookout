@@ -70,18 +70,15 @@ try {
     "opencode.json",
   ])
     await assert.rejects(access(join(installed, path)), { code: "ENOENT" });
-  for (const dependency of [
-    "typescript",
-    "eslint",
-    "@types/node",
-    "@opencode/plugin",
-    "@opentui/core",
-    "@opentui/solid",
-    "solid-js",
-  ])
-    await assert.rejects(access(join(prefix, "node_modules", dependency)), {
-      code: "ENOENT",
-    });
+  // Check nested installs too. The SDK's npm tooling must stay development-only.
+  const consumer = JSON.parse(
+    await readFile(join(prefix, "package-lock.json"), "utf8"),
+  );
+  assert.deepEqual(
+    Object.keys(consumer.packages).filter(Boolean).sort(),
+    ["node_modules/jsonc-parser", "node_modules/opencode-lookout"],
+    "the consumer must install only Lookout and its runtime parser",
+  );
   const { change, owned, parseConfig } = await import(
     pathToFileURL(join(installed, "src/config.mjs"))
   );

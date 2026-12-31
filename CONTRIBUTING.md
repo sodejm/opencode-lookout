@@ -6,7 +6,7 @@ unrelated cleanup separate. Contributions are licensed under [MIT](LICENSE).
 
 ## Set up
 
-Use Node.js 26.4.0+ and npm for development, as required by OpenTUI 0.9.9.
+Use Node.js 26.4.0+ and npm for development, as required by OpenTUI 0.9.19.
 Use npm 12 or later to install the lockfile. npm 10 misresolves the patched
 override graph and rejects `npm ci`; do not remove the overrides to work around it.
 Runtime CI installs with npm 12.2.3 while still running tests on Node 22 and 24.
@@ -87,19 +87,26 @@ hosts. No editor task loads the plugin into personal configuration.
 
 ## Dependency remediation
 
-The lockfile pins `glob` requests from 9 through 14.0.6 to 14.0.6 and
-`minimatch` requests from 7 below 11.0.9 to 11.0.9. These overrides address
-GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249; they are not severity waivers.
-Older unaffected majors are not replaced. `make check` and actual server/TUI
-integration must pass after each override change. Remove an override only when
-the upstream graph resolves patched versions and the full checks still pass.
+The development lockfile overrides vulnerable versions of `glob` (9 and up),
+`minimatch` (7 and up), and `parse5` (7 and up) with 15.0.20, 11.0.31, and
+8.1.1 respectively. The OpenCode SDK also pulls in npm tooling. For
+`@npmcli/run-script` 10.0.4 we use `node-gyp` 13.2.0, which supports `tar` 8.
+For `pacote` 21.5.1 we pin `tar` 8.2.3 to avoid the vulnerable 7.x line.
+
+Do not use the SDK's private copy of `pacote` to pack directories. It expects
+the Node stream API from `tar` 7 and fails with `tar` 8. Lookout uses the
+public plugin APIs and the standalone npm CLI for packing. `make check` verifies
+the compiled TUI and enforces the complete installed consumer dependency list.
+Run it and the server/TUI compatibility suite after each override change.
+Remove each override once the upstream graph resolves patched versions and
+the checks pass.
 
 Dependabot groups CodeQL initialization and analysis so both steps use the same
 release. Keep their immutable commit pins synchronized.
 
 Major updates for Solid, Babel, and TypeScript are deferred until their peers
-support them: `@opentui/solid` 0.9.9 requires Solid 1, `babel-preset-solid` 1.9.19
-requires Babel 7, and `typescript-eslint` 8.74.0 requires TypeScript below 6.1.
+support them: `@opentui/solid` 0.9.19 requires Solid 1, `babel-preset-solid` 1.9.19
+requires Babel 7, and `typescript-eslint` 8.79.0 requires TypeScript below 6.1.
 Remove the corresponding Dependabot major-update ignore when compatible peers
 are available and the full checks pass. Patch and minor updates remain enabled.
 The supported OpenCode API boundary remains 2.4.1.
