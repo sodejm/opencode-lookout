@@ -1,5 +1,5 @@
 # Public multi-platform Node image; refresh the digest only in a reviewed change.
-FROM node:26-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9
+FROM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
 ARG CLI_VERSION
 ARG CLI_PACKAGE
 ARG CLI_INTEGRITY

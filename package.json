@@ -90,27 +90,34 @@
     }
   },
   "overrides": {
-    "glob@>=9 <=14.0.6": "14.0.6",
-    "minimatch@>=7 <11.0.9": "11.0.9"
+    "glob@>=9 <15.0.20": "15.0.20",
+    "minimatch@>=7 <11.0.31": "11.0.31",
+    "parse5@>=7 <8.1.1": "8.1.1",
+    "@npmcli/run-script@10.0.4": {
+      "node-gyp": "13.2.0"
+    },
+    "pacote@21.5.1": {
+      "tar": "8.2.3"
+    }
   },
   "devDependencies": {
-    "@babel/core": "7.29.16",
-    "@babel/preset-typescript": "7.29.16",
+    "@babel/core": "7.29.21",
+    "@babel/preset-typescript": "7.29.17",
     "@types/babel__core": "7.20.5",
     "babel-preset-solid": "1.9.19",
     "@eslint/js": "10.0.1",
-    "@opencode/client": "2.4.1",
-    "@opencode/plugin": "2.4.1",
-    "@opencode/theme": "2.4.1",
-    "@opentui/core": "0.9.9",
-    "@opentui/solid": "0.9.9",
-    "@types/node": "26.6.11",
-    "eslint": "10.16.0",
-    "eslint-plugin-jsdoc": "65.5.7",
-    "globals": "17.14.0",
-    "prettier": "3.10.1",
-    "solid-js": "1.9.20",
+    "@opencode/client": "2.7.0",
+    "@opencode/plugin": "2.7.0",
+    "@opencode/theme": "2.7.0",
+    "@opentui/core": "0.9.19",
+    "@opentui/solid": "0.9.19",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsdoc": "65.12.0",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "solid-js": "1.9.21",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.79.0"
   }
 }

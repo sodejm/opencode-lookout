@@ -17,8 +17,8 @@ for (const [
   args,
   expected,
 ] of /** @type {Array<[string,string[],string]>} */ ([
-  ["semgrep", ["--version"], "1.186.0"],
-  ["trivy", ["--version"], "Version: 0.76.2"],
+  ["semgrep", ["--version"], "1.190.0"],
+  ["trivy", ["--version"], "Version: 0.77.0"],
   ["gitleaks", ["version"], "8.30.1"],
 ]))
   if (output(tool, args).split("\n")[0] !== expected)
@@ -26,9 +26,9 @@ for (const [
 
 // Security-only language and Actions rules: not React i18n/style packs or Pro rules.
 // The upstream rule archive is used under the Semgrep Rules License, not relicensed.
-const rulesCommit = "16b9e6d45f10649f6a531ec4838ed9924372c3bc";
+const rulesCommit = "58d30412abfcfc47500ad2c6ffd5915741b18916";
 const rulesHash =
-  "70b4e0adca0515de0a07c15341ce50ed76221ab2f7bc59baca25caebaa5664f6";
+  "bd5f952d9b956285693dd0d7b9d4879568ce8dfd34393c708d262708af4fed09";
 await mkdir(".build", { recursive: true });
 const rulesDirectory = await mkdtemp(".build/semgrep-rules-");
 const response = await fetch(
